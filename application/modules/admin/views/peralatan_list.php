@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><?= $judul ?></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box; }
+    body { background: #0a0d14; color: #e2e8f0; margin: 0; }
+    .navbar { position:fixed;top:0;left:0;right:0;height:60px;z-index:100;background:#0e1117;border-bottom:1px solid #1e2a3a;display:flex;align-items:center;justify-content:space-between;padding:0 24px; }
+    .sidebar { width:220px;position:fixed;top:60px;bottom:0;left:0;background:#0e1117;border-right:1px solid #1e2a3a;overflow-y:auto;z-index:40;padding:14px 8px; }
+    .sidebar-link { display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:8px;font-size:.82rem;font-weight:500;color:#64748b;text-decoration:none;margin:1px 0;transition:all .18s; }
+    .sidebar-link:hover { background:#141b26;color:#cbd5e1; }
+    .sidebar-link.active { background:rgba(16,126,75,.18);color:#4ade80;border:1px solid rgba(16,126,75,.3); }
+    .main { margin-left:220px;padding:88px 32px 32px; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div style="width:34px;height:34px;background:#0f7e4b;border-radius:8px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-mountain" style="color:#fff;font-size:15px;"></i></div>
+    <span style="font-weight:700;color:#fff;font-size:.95rem;">Hiker<span style="color:#64d4a0;">Best</span> <span style="color:#3d5068;font-size:.8rem;">Admin</span></span>
+  </div>
+  <a href="<?= base_url('logout') ?>" style="padding:8px 14px;background:#1e2a3a;border:1px solid #2d3f55;color:#94a3b8;border-radius:8px;font-size:.75rem;text-decoration:none;"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+</nav>
+<aside class="sidebar">
+  <a href="<?= base_url('admin/dashboard') ?>" class="sidebar-link"><i class="fas fa-gauge-high" style="width:16px;"></i> Dashboard</a>
+  <a href="<?= base_url('admin/gunung') ?>"    class="sidebar-link"><i class="fas fa-mountain" style="width:16px;"></i> Kelola Gunung</a>
+  <a href="<?= base_url('admin/booking') ?>"   class="sidebar-link"><i class="fas fa-calendar-check" style="width:16px;"></i> Kelola Booking</a>
+  <a href="<?= base_url('admin/user') ?>"      class="sidebar-link"><i class="fas fa-users" style="width:16px;"></i> Kelola User</a>
+  <a href="<?= base_url('admin/cuaca') ?>"     class="sidebar-link"><i class="fas fa-cloud-sun" style="width:16px;"></i> Kelola Cuaca</a>
+  <a href="<?= base_url('admin/peralatan') ?>" class="sidebar-link active"><i class="fas fa-backpack" style="width:16px;"></i> Peralatan</a>
+</aside>
+
+<main class="main">
+  <?php if ($this->session->flashdata('sukses')): ?>
+  <div style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);color:#4ade80;padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:.875rem;">
+    <i class="fas fa-check-circle"></i> <?= $this->session->flashdata('sukses') ?>
+  </div>
+  <?php endif; ?>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+    <div>
+      <h1 style="font-size:1.3rem;font-weight:800;color:#e2e8f0;">Kelola Peralatan</h1>
+      <p style="color:#64748b;font-size:.8rem;"><?= count($daftar) ?> item peralatan</p>
+    </div>
+    <a href="<?= base_url('admin/peralatan/tambah') ?>"
+       style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:rgba(16,126,75,.2);color:#4ade80;border:1px solid rgba(16,126,75,.3);border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;">
+      <i class="fas fa-plus"></i> Tambah Peralatan
+    </a>
+  </div>
+
+  <div style="background:#0e1117;border:1px solid #1e2a3a;border-radius:16px;overflow:hidden;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="border-bottom:1px solid #1e2a3a;">
+          <th style="padding:12px 20px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">#</th>
+          <th style="padding:12px 14px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">Nama Peralatan</th>
+          <th style="padding:12px 14px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">Kategori</th>
+          <th style="padding:12px 14px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">Stok</th>
+          <th style="padding:12px 14px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">Sewa/hari</th>
+          <th style="padding:12px 14px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">Status</th>
+          <th style="padding:12px 14px;text-align:left;font-size:.7rem;color:#475569;font-weight:600;text-transform:uppercase;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php if (empty($daftar)): ?>
+        <tr><td colspan="7" style="padding:32px;text-align:center;color:#475569;">Belum ada data peralatan</td></tr>
+        <?php else: ?>
+        <?php foreach ($daftar as $i => $p): ?>
+        <tr style="border-bottom:1px solid #111827;">
+          <td style="padding:12px 20px;color:#475569;font-size:.78rem;"><?= $i+1 ?></td>
+          <td style="padding:12px 14px;color:#cbd5e1;font-size:.82rem;font-weight:500;"><?= htmlspecialchars($p->nama_peralatan) ?></td>
+          <td style="padding:12px 14px;">
+            <span style="padding:3px 10px;background:rgba(139,92,246,.12);color:#a78bfa;border-radius:999px;font-size:.7rem;font-weight:600;text-transform:capitalize;"><?= $p->kategori ?></span>
+          </td>
+          <td style="padding:12px 14px;color:<?= $p->stok <= 5 ? '#f87171' : '#94a3b8' ?>;font-size:.82rem;font-weight:<?= $p->stok <= 5 ? '700' : '400' ?>;"><?= $p->stok ?></td>
+          <td style="padding:12px 14px;color:#94a3b8;font-size:.82rem;">
+            <?= $p->harga_sewa > 0 ? 'Rp'.number_format($p->harga_sewa,0,',','.') : '—' ?>
+          </td>
+          <td style="padding:12px 14px;">
+            <span style="padding:3px 10px;background:<?= $p->status==='tersedia' ? 'rgba(74,222,128,.12)' : 'rgba(239,68,68,.1)' ?>;color:<?= $p->status==='tersedia' ? '#4ade80' : '#f87171' ?>;border-radius:999px;font-size:.7rem;font-weight:700;">
+              <?= $p->status === 'tersedia' ? 'Tersedia' : 'Habis' ?>
+            </span>
+          </td>
+          <td style="padding:12px 14px;">
+            <div style="display:flex;gap:6px;">
+              <a href="<?= base_url('admin/peralatan/edit/'.$p->id_peralatan) ?>"
+                 style="padding:6px 12px;background:rgba(14,165,233,.1);color:#38bdf8;border:1px solid rgba(14,165,233,.2);border-radius:6px;font-size:.75rem;text-decoration:none;">
+                <i class="fas fa-pen"></i>
+              </a>
+              <a href="<?= base_url('admin/peralatan/hapus/'.$p->id_peralatan) ?>"
+                 onclick="return confirm('Hapus <?= htmlspecialchars($p->nama_peralatan) ?>?')"
+                 style="padding:6px 12px;background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2);border-radius:6px;font-size:.75rem;text-decoration:none;">
+                <i class="fas fa-trash"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        <?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
