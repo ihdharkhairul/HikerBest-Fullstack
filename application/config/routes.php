@@ -12,7 +12,7 @@ $route['404_override']       = 'home/Home/notfound';
 $route['translate_uri_dashes'] = FALSE;
 
 // ── HOME ─────────────────────────────────────────────────
-$route['']                    = 'home/Home/index';
+// $route[''] dihapus — sudah ditangani oleh default_controller di atas
 $route['home']                = 'home/Home/index';
 $route['destinasi']           = 'home/Home/destinasi';
 $route['tips']                = 'home/Home/tips';

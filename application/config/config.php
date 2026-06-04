@@ -13,6 +13,9 @@ $config['base_url']     = 'http://localhost/hikerbest/';
 $config['index_page']   = '';           // kosongkan jika .htaccess sudah aktif
 $config['uri_protocol'] = 'REQUEST_URI';
 
+// Subclass prefix — WAJIB ada untuk HMVC / MY_ override
+$config['subclass_prefix'] = 'MY_';
+
 // Karakter yang diizinkan dalam URI
 $config['permitted_uri_chars'] = 'a-z 0-9~%.:_\-';
 
